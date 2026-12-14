@@ -1,0 +1,25 @@
+name: Public template safety
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate empty schemas and public-content safety
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate public templates and tracked content
+        run: python scripts/validate_templates.py
+      - name: Run regression tests
+        run: python -m unittest discover -s tests -v
